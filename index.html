@@ -14,6 +14,13 @@
         <p>Exploration en largeur, un sommet à la fois.</p>
     </header>
     <main id="app">
+        <nav id="toolbar" aria-label="Outils">
+            <button type="button" data-mode="vertex">Sommet</button>
+            <button type="button" data-mode="edge">Arête</button>
+            <button type="button" data-mode="start">Départ</button>
+            <button type="button" data-action="example">Exemple</button>
+            <button type="button" data-action="clear">Effacer</button>
+        </nav>
         <svg id="board" viewBox="0 0 800 480" role="img" aria-label="Graphe exploré"></svg>
         <p id="caption" aria-live="polite"></p>
     </main>

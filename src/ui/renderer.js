@@ -1,14 +1,14 @@
 import { createSvg } from "./svg.js";
 
-const RADIUS = 26;
+export const RADIUS = 26;
 
-export function renderGraph(svg, graph, positions, step = null) {
+export function renderGraph(svg, graph, positions, view = {}) {
   svg.replaceChildren();
-  drawEdges(svg, graph, positions, step);
-  drawVertices(svg, graph, positions, step);
+  drawEdges(svg, graph, positions, view);
+  drawVertices(svg, graph, positions, view);
 }
 
-function drawEdges(svg, graph, positions, step) {
+function drawEdges(svg, graph, positions, { step }) {
   for (const [a, b] of graph.edges) {
     const from = positions.get(a);
     const to = positions.get(b);
@@ -28,7 +28,7 @@ function drawEdges(svg, graph, positions, step) {
   }
 }
 
-function drawVertices(svg, graph, positions, step) {
+function drawVertices(svg, graph, positions, { step, selected, start }) {
   for (const id of graph.vertices) {
     const { x, y } = positions.get(id);
     const color = step?.colors[id] ?? "blanc";
@@ -42,17 +42,25 @@ function drawVertices(svg, graph, positions, step) {
       svg,
     );
 
-    if (step?.current === id) {
+    if (step?.current === id || selected === id) {
       createSvg("circle", { class: "node__halo", r: RADIUS + 8 }, group);
     }
     createSvg("circle", { class: "node__disc", r: RADIUS }, group);
     createSvg("text", { class: "node__label" }, group).textContent = id;
 
+    if (start === id) {
+      createSvg(
+        "text",
+        { class: "node__tag", y: RADIUS + 24 },
+        group,
+      ).textContent = "départ";
+    }
+
     const rank = step ? step.order.indexOf(id) + 1 : 0;
     if (rank > 0) {
       createSvg(
         "text",
-        { class: "node__rank", x: RADIUS + 6, y: -RADIUS - 4 },
+        { class: "node__rank", x: RADIUS + 12, y: -RADIUS - 8 },
         group,
       ).textContent = `#${rank}`;
     }
