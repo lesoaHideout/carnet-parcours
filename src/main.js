@@ -1,7 +1,17 @@
 import { createEditor } from "./ui/editor.js";
+import { createPlayer } from "./ui/player.js";
 
-createEditor({
-  svg: document.querySelector("#board"),
-  toolbar: document.querySelector("#toolbar"),
-  caption: document.querySelector("#caption"),
+const $ = (selector) => document.querySelector(selector);
+
+const editor = createEditor({
+  svg: $("#board"),
+  toolbar: $("#toolbar"),
+  caption: $("#caption"),
+});
+
+createPlayer({
+  editor,
+  controls: $("#controls"),
+  queueView: $("#queue"),
+  orderView: $("#order"),
 });

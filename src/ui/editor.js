@@ -17,6 +17,7 @@ export function createEditor({ svg, toolbar, caption }) {
     mode: "vertex",
     selected: null,
     start: null,
+    locked: false,
   };
 
   function draw(message = HINTS[state.mode]) {
@@ -84,7 +85,23 @@ export function createEditor({ svg, toolbar, caption }) {
     for (const [a, b] of ["AB", "AC", "BD", "CD"]) state.graph.addEdge(a, b);
   }
 
+    function showStep(step) {
+      renderGraph(svg, state.graph, state.positions, {
+        step,
+        start: state.start,
+      });
+      caption.textContent = step.message;
+    }
+
+      function setLocked(locked) {
+        state.locked = locked;
+        for (const button of toolbar.querySelectorAll("button")) {
+          button.disabled = locked;
+        }
+      }
+
   svg.addEventListener("click", (event) => {
+    if (state.locked) return;
     const id = event.target.closest("[data-id]")?.dataset.id;
     let message;
     if (state.mode === "vertex" && !id)
@@ -106,7 +123,7 @@ export function createEditor({ svg, toolbar, caption }) {
   });
 
   draw();
-  return { state, draw };
+    return { state, draw, showStep, setLocked };
 }
 
 function toBoardPoint(svg, event) {

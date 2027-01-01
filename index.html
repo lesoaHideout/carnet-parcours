@@ -23,6 +23,21 @@
         </nav>
         <svg id="board" viewBox="0 0 800 480" role="img" aria-label="Graphe exploré"></svg>
         <p id="caption" aria-live="polite"></p>
+        <nav id="controls" aria-label="Parcours">
+            <button type="button" data-run="start">Démarrer</button>
+            <button type="button" data-run="next" disabled>Étape suivante →</button>
+            <button type="button" data-run="reset" disabled>Réinitialiser</button>
+        </nav>
+        <section class="ledger">
+            <div>
+                <h2>File <small>sortie ← entrée</small></h2>
+                <ol id="queue" class="tokens"></ol>
+            </div>
+            <div>
+                <h2>Ordre de visite</h2>
+                <ol id="order" class="tokens"></ol>
+            </div>
+        </section>
     </main>
     <script type="module" src="src/main.js"></script>
 </body>
