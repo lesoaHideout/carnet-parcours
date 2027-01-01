@@ -1,6 +1,6 @@
 import { bfs } from "../core/bfs.js";
 
-export function createPlayer({ editor, controls, queueView, orderView }) {
+export function createPlayer({ editor, controls, queueView, orderView, summaryView }) {
   const startButton = controls.querySelector('[data-run="start"]');
   const nextButton = controls.querySelector('[data-run="next"]');
   const resetButton = controls.querySelector('[data-run="reset"]');
@@ -12,7 +12,11 @@ export function createPlayer({ editor, controls, queueView, orderView }) {
     editor.showStep(step);
     renderTokens(queueView, step.queue);
     renderTokens(orderView, step.order);
-    nextButton.disabled = cursor === steps.length - 1;
+
+    const finished = cursor === steps.length - 1;
+    nextButton.disabled = finished;
+    summaryView.hidden = !finished;
+    if (finished) renderSummary(summaryView, step);
   }
 
   function setRunning(running) {
@@ -41,6 +45,7 @@ export function createPlayer({ editor, controls, queueView, orderView }) {
   });
 
   resetButton.addEventListener("click", () => {
+        summaryView.hidden = true;
     steps = [];
     setRunning(false);
     renderTokens(queueView, []);
@@ -59,4 +64,16 @@ function renderTokens(list, ids) {
       return item;
     }),
   );
+}
+
+function renderSummary(view, step) {
+  const write = (name, value) => {
+    view.querySelector(`[data-stat="${name}"]`).textContent = value;
+  };
+  write("order", step.order.join(" → "));
+  write(
+    "visited",
+    `${step.order.length} sur ${Object.keys(step.colors).length}`,
+  );
+  write("edges", step.edgesExamined);
 }
