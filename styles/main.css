@@ -1,0 +1,42 @@
+:root {
+    --paper: #f4f0e6;
+    --grid: #ded7c5;
+    --ink: #1d2433;
+    --accent: #d9482b;
+
+    /* Les trois états imposés par le sujet */
+    --white-node: #ffffff;
+    --gray-node: #9a9a9a;
+    --black-node: #151515;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+}
+
+body {
+    min-height: 100vh;
+    padding: 2rem;
+    font-family: "Iowan Old Style", Palatino, Georgia, serif;
+    color: var(--ink);
+    background-color: var(--paper);
+    background-image:
+        linear-gradient(var(--grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 24px 24px;
+}
+
+header {
+    border-bottom: 3px double var(--ink);
+    padding-bottom: 0.75rem;
+}
+
+h1 {
+    letter-spacing: 0.02em;
+}
+
+header p {
+    color: var(--accent);
+    font-style: italic;
+}
