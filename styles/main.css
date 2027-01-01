@@ -40,3 +40,67 @@ header p {
     color: var(--accent);
     font-style: italic;
 }
+#board {
+    display: block;
+    width: 100%;
+    max-width: 800px;
+    margin: 1.5rem auto;
+    border: 2px solid var(--ink);
+    background: rgb(255 255 255 / 0.45);
+    box-shadow: 6px 6px 0 var(--ink);
+}
+
+#caption {
+    text-align: center;
+    font-style: italic;
+    font-size: 1.15rem;
+}
+
+.edge {
+    stroke: var(--ink);
+    stroke-width: 2;
+}
+
+.edge--active {
+    stroke: var(--accent);
+    stroke-width: 5;
+    stroke-dasharray: 10 6;
+}
+
+.node__disc {
+    fill: var(--white-node);
+    stroke: var(--ink);
+    stroke-width: 3;
+}
+
+.node--gris .node__disc {
+    fill: var(--gray-node);
+}
+
+.node--noir .node__disc {
+    fill: var(--black-node);
+}
+
+.node__halo {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 4;
+}
+
+.node__label {
+    text-anchor: middle;
+    dominant-baseline: central;
+    font-size: 20px;
+    font-weight: bold;
+    fill: var(--ink);
+}
+
+.node--noir .node__label {
+    fill: var(--white-node);
+}
+
+.node__rank {
+    font-size: 15px;
+    font-style: italic;
+    fill: var(--accent);
+}
