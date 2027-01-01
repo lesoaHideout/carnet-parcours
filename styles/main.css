@@ -232,3 +232,27 @@ button:disabled {
         animation: none;
     }
 }
+
+.summary {
+    max-width: 800px;
+    margin: 1.5rem auto 0;
+    padding: 1rem 1.25rem;
+    background: var(--white-node);
+    border: 2px solid var(--ink);
+    box-shadow: 6px 6px 0 var(--accent);
+}
+
+.summary dl {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 0.4rem 1.5rem;
+    margin-top: 0.75rem;
+}
+
+.summary dt {
+    font-style: italic;
+}
+
+.summary dd {
+    font-weight: bold;
+}

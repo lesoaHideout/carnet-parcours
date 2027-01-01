@@ -14,4 +14,5 @@ createPlayer({
   controls: $("#controls"),
   queueView: $("#queue"),
   orderView: $("#order"),
+  summaryView: $("#summary"),
 });
